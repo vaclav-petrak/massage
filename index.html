@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hana Horniecká — Terapeutické masáže</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f4ede2;
+  --cream-light: #faf6ef;
+  --terracotta: #b85c38;
+  --terracotta-deep: #8a4226;
+  --sage: #5c6b4f;
+  --sage-light: #8a9978;
+  --ink: #2b2420;
+  --muted: #7a6e63;
+  --line: #d8cdbe;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ----- NAV ----- */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(244, 237, 226, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s ease;
+}
+nav.scrolled { border-bottom-color: var(--line); }
+
+.logo {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--terracotta-deep);
+}
+.logo span { font-style: normal; font-weight: 500; }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--terracotta);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--terracotta); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ----- HERO ----- */
+.hero {
+  min-height: 100vh;
+  padding: 8rem 3rem 4rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-decoration {
+  position: absolute;
+  top: 12%; right: 8%;
+  width: 320px; height: 320px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-decoration::before {
+  content: '';
+  position: absolute;
+  inset: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 2rem;
+  font-weight: 500;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.1s forwards;
+}
+.eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--terracotta);
+}
+
+h1 {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.25s forwards;
+}
+h1 em {
+  font-style: italic;
+  color: var(--terracotta);
+  font-weight: 400;
+}
+
+.hero-text {
+  max-width: 480px;
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.55s forwards;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  background: var(--terracotta);
+  color: var(--cream-light);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+.btn:hover {
+  background: var(--terracotta-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(138, 66, 38, 0.2);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--cream-light);
+  box-shadow: none;
+}
+
+.hero-visual {
+  position: relative;
+  height: 70vh;
+  min-height: 480px;
+  opacity: 0;
+  animation: fadeIn 1.4s 0.5s forwards;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(184, 92, 56, 0.15), rgba(92, 107, 79, 0.2)),
+    radial-gradient(ellipse at 30% 40%, #d4a373 0%, #a67451 40%, #6b5037 100%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.hero-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(255, 240, 220, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 70% 30%, rgba(255, 220, 190, 0.2) 0%, transparent 50%);
+}
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 3px);
+  mix-blend-mode: overlay;
+}
+
+.hero-tag {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  background: var(--cream-light);
+  padding: 1.25rem 1.5rem;
+  border-radius: 2px;
+  max-width: 240px;
+  box-shadow: 0 20px 40px rgba(43, 36, 32, 0.1);
+}
+.hero-tag-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.hero-tag-value {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--terracotta-deep);
+}
+
+/* ----- SECTION BASE ----- */
+section { padding: 7rem 3rem; position: relative; }
+
+.section-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.005em;
+}
+.section-title em { font-style: italic; color: var(--terracotta); }
+
+/* ----- ABOUT ----- */
+.about {
+  background: var(--cream-light);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-portrait {
+  position: relative;
+  aspect-ratio: 3/4;
+  background:
+    linear-gradient(160deg, rgba(92, 107, 79, 0.2), rgba(184, 92, 56, 0.15)),
+    radial-gradient(ellipse at 40% 30%, #a8b390 0%, #6b7a5a 50%, #3d4a32 100%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.about-portrait::before {
+  content: '';
+  position: absolute;
+  top: -20px; left: -20px;
+  width: 80px; height: 80px;
+  border: 1px solid var(--terracotta);
+  border-radius: 50%;
+}
+.about-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 30%, rgba(255, 240, 220, 0.25), transparent 60%);
+}
+
+.about-quote {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 2rem 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--terracotta);
+}
+
+.about p { color: var(--muted); margin-bottom: 1rem; font-size: 1rem; }
+
+.signature {
+  margin-top: 2rem;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--terracotta-deep);
+}
+
+/* ----- SERVICES ----- */
+.services { background: var(--cream); }
+
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+  align-items: end;
+}
+.services-header p { color: var(--muted); max-width: 420px; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.service {
+  background: var(--cream-light);
+  padding: 2.5rem;
+  position: relative;
+  transition: background 0.4s ease;
+}
+.service:hover { background: #f7f1e6; }
+
+.service-number {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--terracotta);
+  margin-bottom: 1rem;
+}
+
+.service-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.service-meta {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--sage);
+  letter-spacing: 0.05em;
+}
+.service-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+.service-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+.service-price {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--terracotta-deep);
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.service-price small {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ----- PHILOSOPHY ----- */
+.philosophy {
+  background: var(--sage);
+  color: var(--cream-light);
+  text-align: center;
+  padding: 9rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.philosophy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(244, 237, 226, 0.05), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(184, 92, 56, 0.08), transparent 50%);
+}
+
+.philosophy-content { max-width: 780px; margin: 0 auto; position: relative; }
+
+.philosophy-mark {
+  font-family: 'EB Garamond', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--terracotta);
+  opacity: 0.4;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.philosophy-text {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+
+.philosophy-attribution {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ----- CONTACT ----- */
+.contact {
+  background: var(--cream-light);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+}
+
+.contact-info p { color: var(--muted); margin-bottom: 2rem; max-width: 420px; }
+
+.contact-list { list-style: none; margin-top: 2.5rem; }
+.contact-list li {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+.contact-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  font-weight: 500;
+}
+.contact-value {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.contact-value a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.contact-value a:hover { border-bottom-color: var(--terracotta); }
+
+.form-card {
+  background: var(--cream);
+  padding: 3rem;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+
+.form-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.8rem;
+  margin-bottom: 1.75rem;
+  color: var(--ink);
+}
+
+.field { margin-bottom: 1.25rem; }
+.field label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--cream-light);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: border-color 0.3s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+.field textarea { resize: vertical; min-height: 90px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ----- FOOTER ----- */
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 4rem 3rem 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-logo {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--cream-light);
+  margin-bottom: 1rem;
+}
+.footer-tagline {
+  color: rgba(244, 237, 226, 0.6);
+  max-width: 320px;
+  font-size: 0.95rem;
+}
+.footer-col h4 {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.6rem; font-size: 0.92rem; }
+.footer-col a {
+  color: rgba(244, 237, 226, 0.7);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--cream); }
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(244, 237, 226, 0.1);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: rgba(244, 237, 226, 0.5);
+  letter-spacing: 0.05em;
+}
+
+/* ----- ANIMATIONS ----- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----- RESPONSIVE ----- */
+@media (max-width: 900px) {
+  nav { padding: 1.25rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4.5rem 1.5rem; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 7rem 1.5rem 3rem;
+    gap: 2.5rem;
+  }
+  .hero-decoration { display: none; }
+  .hero-visual { height: 50vh; min-height: 360px; }
+  .about, .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+  .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .form-card { padding: 2rem 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .btn { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">Hana <span>Horniecká</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">O mně</a></li>
+    <li><a href="#services">Masáže</a></li>
+    <li><a href="#contact">Rezervace</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-decoration"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Terapeutické masáže · Světice</div>
+    <h1>Umění <em>klidu</em>, vrácené tělu.</h1>
+    <p class="hero-text">Soukromý prostor pro jednu masérku a jednoho klienta. Pomalá, soustředěná práce s tělem, opřená o klasickou techniku i intuici.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn">Objednat se →</a>
+      <a href="#services" class="btn btn-ghost">Nabídka masáží</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image"></div>
+    <div class="hero-tag">
+      <div class="hero-tag-label">Nově otevřeno</div>
+      <div class="hero-tag-value">Světice, 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-portrait reveal"></div>
+  <div class="reveal">
+    <div class="section-eyebrow">— O mně</div>
+    <h2 class="section-title">Praxe postavená na <em>přítomnosti</em>.</h2>
+    <div class="about-quote">„Uzdravování přichází v nespěchajících rukou. Pracuji vždy s jedním člověkem — naplno, nikdy se dvěma."</div>
+    <p>Jmenuji se Hana Horniecká a pro řeč těla mám otevřené ucho už řadu let. Mé vzdělání zahrnuje švédskou a hloubkovou masáž, lymfatickou drenáž i protahování inspirované thajskou tradicí — to nejdůležitější ale utváří každé sezení znovu, podle toho, co tělo právě potřebuje.</p>
+    <p>Studio je záměrně malé: jedna tichá místnost, prostor k nadechnutí a čas naslouchat. Otevřela jsem ho v roce 2026 ve Světici a každý den se z něj učím o něco víc.</p>
+    <div class="signature">— Hana</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-eyebrow">— Nabídka</div>
+      <h2 class="section-title">Každá masáž <em>jinak</em>.</h2>
+    </div>
+    <p>Čtyři základní masáže, vždy přizpůsobené vašemu tělu právě toho dne. Nevíte, kde začít? Klasická masáž je dobrou první volbou.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service reveal">
+      <div class="service-number">— 01</div>
+      <div class="service-name">Klasická relaxační</div>
+      <div class="service-meta">
+        <span>● 60 min</span>
+        <span>○ Celé tělo</span>
+      </div>
+      <p class="service-desc">Pomalá, plynulá švédská masáž, která uvolní napětí od šíje až po chodidla. Ideální první návštěva.</p>
+      <div class="service-price">1 200 Kč <small>/ sezení</small></div>
+    </div>
+
+    <div class="service reveal">
+      <div class="service-number">— 02</div>
+      <div class="service-name">Hloubková</div>
+      <div class="service-meta">
+        <span>● 75 min</span>
+        <span>○ Cílená</span>
+      </div>
+      <p class="service-desc">Trvalý tlak do hlubších vrstev svalů a fascií. Pro chronické ztuhnutí — záda, ramena, kyčle.</p>
+      <div class="service-price">1 600 Kč <small>/ sezení</small></div>
+    </div>
+
+    <div class="service reveal">
+      <div class="service-number">— 03</div>
+      <div class="service-name">Aromatický rituál</div>
+      <div class="service-meta">
+        <span>● 90 min</span>
+        <span>○ Celé tělo</span>
+      </div>
+      <p class="service-desc">Dlouhé, prohřívající sezení s lisovanými oleji. Levandule, sladký pomeranč nebo vetiver — vyberete při příchodu.</p>
+      <div class="service-price">1 950 Kč <small>/ sezení</small></div>
+    </div>
+
+    <div class="service reveal">
+      <div class="service-number">— 04</div>
+      <div class="service-name">Protahovací</div>
+      <div class="service-meta">
+        <span>● 75 min</span>
+        <span>○ Hybnost</span>
+      </div>
+      <p class="service-desc">Asistované protahování v duchu thajské tradice. Pro ztuhlé kyčle, zatuhlá ramena a těla, která sedí příliš dlouho.</p>
+      <div class="service-price">1 700 Kč <small>/ sezení</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="philosophy-content reveal">
+    <div class="philosophy-mark">"</div>
+    <p class="philosophy-text">Tělo si nese svou tichou moudrost. Mým úkolem je naslouchat a dát jí čas, aby promluvila.</p>
+    <div class="philosophy-attribution">Filozofie studia</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-info reveal">
+    <div class="section-eyebrow">— Rezervace</div>
+    <h2 class="section-title">Rezervujte si <em>tichou hodinu</em>.</h2>
+    <p>Studio přijímá vždy jednoho klienta. První návštěvu zahájíme krátkým rozhovorem, aby sezení mohlo být přizpůsobené tomu, co potřebujete.</p>
+
+    <ul class="contact-list">
+      <li>
+        <span class="contact-label">Telefon</span>
+        <span class="contact-value"><a href="tel:+420777123456">+420 777 123 456</a></span>
+      </li>
+      <li>
+        <span class="contact-label">E-mail</span>
+        <span class="contact-value"><a href="mailto:hana@horniecka.cz">hana@horniecka.cz</a></span>
+      </li>
+      <li>
+        <span class="contact-label">Studio</span>
+        <span class="contact-value">Světice<br>okr. Praha-východ</span>
+      </li>
+      <li>
+        <span class="contact-label">Otevřeno</span>
+        <span class="contact-value">Út – So<br>10:00 – 19:00</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="form-card reveal">
+    <div class="form-title">Žádost o termín</div>
+    <div class="field">
+      <label for="name">Vaše jméno</label>
+      <input type="text" id="name" placeholder="Jana Nováková">
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="jana@email.cz">
+      </div>
+      <div class="field">
+        <label for="phone">Telefon</label>
+        <input type="tel" id="phone" placeholder="+420">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="treatment">Masáž</label>
+        <select id="treatment">
+          <option>Klasická relaxační</option>
+          <option>Hloubková</option>
+          <option>Aromatický rituál</option>
+          <option>Protahovací</option>
+          <option>Ještě nevím</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">Preferovaný termín</label>
+        <input type="date" id="date">
+      </div>
+    </div>
+    <div class="field">
+      <label for="message">Co bych měla vědět?</label>
+      <textarea id="message" placeholder="Zranění, problémové oblasti, první návštěva…"></textarea>
+    </div>
+    <button class="btn" onclick="handleBooking()">Odeslat žádost →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Hana Horniecká</div>
+      <p class="footer-tagline">Studio terapeutické masáže ve Světici. Jedna masérka, jeden klient. Pouze na objednání.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="#about">O mně</a></li>
+        <li><a href="#services">Masáže</a></li>
+        <li><a href="#contact">Rezervace</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li>Světice, Praha-východ</li>
+        <li>+420 777 123 456</li>
+        <li>Instagram</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Hana Horniecká</span>
+    <span>S péčí navrženo · Středočeský kraj</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  function handleBooking() {
+    const name = document.getElementById('name').value.trim();
+    if (!name) {
+      alert('Napište prosím své jméno, abych věděla, jak vás oslovit.');
+      return;
+    }
+    alert(`Děkuji, ${name}. Vaši žádost jsem přijala — ozvu se vám do 24 hodin.`);
+  }
+</script>
+
+</body>
+</html>
